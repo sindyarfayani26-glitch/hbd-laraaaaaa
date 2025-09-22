@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Surprise Ulang Tahun 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    /* Tombol musik */
+    #musicControl {
+      position: fixed;
+      top: 15px;
+      right: 15px;
+      z-index: 1000;
+      background: #e10e70;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Musik utama yang terus jalan -->
+  <audio id="bgm" autoplay loop>
+    <source src="c:\Users\sucif\Downloads\WhatsApp Video 2025-09-22 at 20.20.15.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Tombol play/pause musik -->
+  <button id="musicControl">⏸️</button>
+
+  <!-- Semua halaman dimuat dalam iframe -->
+  <iframe id="frame" src="amplop.html"></iframe>
+
+  <script>
+    const bgm = document.getElementById("bgm");
+    const btn = document.getElementById("musicControl");
+
+    // toggle musik
+    btn.addEventListener("click", () => {
+      if (bgm.paused) {
+        bgm.play();
+        btn.textContent = "⏸️";
+      } else {
+        bgm.pause();
+        btn.textContent = "▶️";
+      }
+    });
+
+    // Autoplay fix (butuh interaksi user di beberapa browser)
+    document.body.addEventListener("click", () => {
+      bgm.play().catch(() => {});
+    }, { once: true });
+  </script>
+
+</body>
+</html>

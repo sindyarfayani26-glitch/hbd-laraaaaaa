@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Memory Game Ulang Tahun 🎉</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(to top, #de18af, #e791e1);
+    }
+
+    h2 {
+      color: #fff;
+      margin-bottom: 15px;
+    }
+
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(4, 80px);
+      grid-gap: 15px;
+    }
+
+    .card {
+      width: 80px;
+      height: 80px;
+      background: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.3s;
+    }
+
+    .card.flipped {
+      background: #ffdde1;
+      transform: rotateY(180deg);
+    }
+
+    .hidden {
+      visibility: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🎮 Main game kita dulu anj 🎂</h2>
+  <p style="color:#fff;">cocok kan lar semangat! 🥳</p>
+
+  <div class="game-board" id="gameBoard"></div>
+
+  <script>
+    const emojis = ["🎂","🎂","🎁","🎁","🎈","🎈","💝","💝"];
+    let shuffled = emojis.sort(() => 0.5 - Math.random());
+    let firstCard = null;
+    let secondCard = null;
+    let lockBoard = false;
+
+    const gameBoard = document.getElementById("gameBoard");
+
+    // Buat kartu
+    shuffled.forEach(emoji => {
+      const card = document.createElement("div");
+      card.classList.add("card");
+      card.dataset.emoji = emoji;
+      card.innerHTML = "❓";
+      card.addEventListener("click", flipCard);
+      gameBoard.appendChild(card);
+    });
+
+    function flipCard() {
+      if (lockBoard || this === firstCard) return;
+
+      this.innerHTML = this.dataset.emoji;
+      this.classList.add("flipped");
+
+      if (!firstCard) {
+        firstCard = this;
+        return;
+      }
+
+      secondCard = this;
+      checkMatch();
+    }
+
+    function checkMatch() {
+      if (firstCard.dataset.emoji === secondCard.dataset.emoji) {
+        firstCard.classList.add("hidden");
+        secondCard.classList.add("hidden");
+        resetBoard();
+      } else {
+        lockBoard = true;
+        setTimeout(() => {
+          firstCard.innerHTML = "❓";
+          secondCard.innerHTML = "❓";
+          firstCard.classList.remove("flipped");
+          secondCard.classList.remove("flipped");
+          resetBoard();
+        }, 1000);
+      }
+    }
+
+    function resetBoard() {
+      [firstCard, secondCard, lockBoard] = [null, null, false];
+    }
+  </script>
+
+  <button onclick="window.location.href='ucapan.html'" 
+        style="margin-top:20px; padding:10px 20px; border:none; background:#c50b90; color:white; border-radius:8px; cursor:pointer;">
+  lanjut masi byk ➡️
+</button>
+
+</body>
+</html>

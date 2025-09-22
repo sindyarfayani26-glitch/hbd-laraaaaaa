@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Album Foto 🎞️</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ec61da, #e793db);
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      margin: 20px 0;
+      color: #fff;
+    }
+
+    .album {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .polaroid {
+      width: 180px;
+      padding: 10px;
+      background: #fff;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      transform: rotate(-2deg);
+      opacity: 0;
+      animation: fadeIn 1s forwards;
+    }
+
+    .polaroid:nth-child(2) { transform: rotate(2deg); }
+    .polaroid:nth-child(3) { transform: rotate(-4deg); }
+    .polaroid:nth-child(4) { transform: rotate(3deg); }
+    .polaroid:nth-child(5) { transform: rotate(-1deg); }
+    .polaroid:nth-child(6) { transform: rotate(2deg); }
+
+    .polaroid img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .caption {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .btn {
+      display: none;
+      margin: 30px auto;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background: #c52889;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📸 Kenangan Lucu Kita 📸</h1>
+  <div class="album">
+    <div class="polaroid"><img src="WhatsApp Image 2025-09-20 at 18.31.35.jpeg" alt="foto1"><div class="caption">Momen 1</div></div>
+    <div class="polaroid"><img src="WhatsApp Image 2025-09-20 at 18.31.28.jpeg" alt="foto2"><div class="caption">Momen 2</div></div>
+    <div class="polaroid"><img src="WhatsApp Image 2025-09-20 at 18.31.29.jpeg" alt="foto3"><div class="caption">Momen 3</div></div>
+    <div class="polaroid"><img src="WhatsApp Image 2025-09-20 at 18.31.31.jpeg" alt="foto4"><div class="caption">Momen 4</div></div>
+    <div class="polaroid"><img src="c:\Users\sucif\Downloads\WhatsApp Image 2025-09-22 at 19.48.13.jpeg" alt="foto5"><div class="caption">Momen 5</div></div>
+    <div class="polaroid"><img src="WhatsApp Image 2025-09-20 at 18.31.34.jpeg" alt="foto5"><div class="caption">Momen 6</div></div>
+    <div class="polaroid"><img src="WhatsApp Image 2025-09-20 at 18.31.36.jpeg" alt="foto5"><div class="caption">Momen 7</div></div>
+    <div class="polaroid"><img src="WhatsApp Image 2025-09-20 at 18.31.38.jpeg" alt="foto5"><div class="caption">Momen 8</div></div>
+    <div class="polaroid"><img src="WhatsApp Image 2025-09-20 at 18.31.39 (1).jpeg" alt="foto5"><div class="caption">Momen 9</div></div>
+    <div class="polaroid"><img src="c:\Users\sucif\Downloads\WhatsApp Image 2025-09-22 at 19.48.13 (1).jpeg" alt="foto5"><div class="caption">Momen 10</div></div>
+  </div>
+
+  <button class="btn" onclick="window.location.href='video.html'">Lanjut ke Video 🎥</button>
+
+  <script>
+    // tampilkan foto satu per satu
+    const fotos = document.querySelectorAll('.polaroid');
+    fotos.forEach((foto, i) => {
+      foto.style.animationDelay = (i * 1.2) + "s"; // jeda animasi
+    });
+
+    // setelah semua foto muncul, tampilkan tombol
+    setTimeout(() => {
+      document.querySelector('.btn').style.display = 'block';
+    }, fotos.length * 1200 + 1000); // waktu animasi semua foto
+  </script>
+
+</body>
+</html>
